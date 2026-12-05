@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useInView, type Variants } from "framer-motion";
+import Eyebrow from "@/components/Eyebrow";
 
 const EASE: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
@@ -111,9 +112,7 @@ export default function Work() {
           className="mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6"
         >
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.15em] text-brand mb-4">
-              Our Work
-            </p>
+            <Eyebrow className="mb-5">Our Work</Eyebrow>
             <h2 className="section-headline text-ink max-w-3xl">
               Live products, used by real customers.
             </h2>

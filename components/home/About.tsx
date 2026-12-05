@@ -5,6 +5,7 @@ import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import ArrowButton from "@/components/ArrowButton";
 import { SMS_HREF } from "@/lib/contact";
+import Eyebrow from "@/components/Eyebrow";
 
 // Official LinkedIn "in" glyph (filled), cropped to the glyph without its box
 function LinkedInIcon({ className = "" }: { className?: string }) {
@@ -52,9 +53,7 @@ export default function About() {
           className="flex flex-col justify-between gap-12 md:py-2"
         >
           <div className="flex flex-col gap-4">
-            <p className="text-sm font-semibold uppercase tracking-[0.15em] text-brand">
-              Founder, Pivot Studio
-            </p>
+            <Eyebrow>Founder, Pivot Studio</Eyebrow>
             <h2 className="section-headline text-ink">DJ Wooster</h2>
           </div>
 

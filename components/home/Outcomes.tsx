@@ -11,6 +11,7 @@ import {
   type Variants,
 } from "framer-motion";
 import { ArrowUpRight, CalendarCheck, Check } from "lucide-react";
+import Eyebrow from "@/components/Eyebrow";
 
 const EASE: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
@@ -206,9 +207,7 @@ export default function Outcomes() {
           transition={{ duration: 0.5, ease: EASE }}
           className="mb-16"
         >
-          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-brand mb-4">
-            What your business becomes
-          </p>
+          <Eyebrow className="mb-5">What your business becomes</Eyebrow>
           <h2 className="section-headline text-ink mb-5" style={{ textWrap: "balance" }}>
             Less busywork. More <span className="text-brand">business.</span>
           </h2>

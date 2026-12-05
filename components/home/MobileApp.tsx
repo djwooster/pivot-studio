@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import Eyebrow from "@/components/Eyebrow";
 
 const EASE: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
@@ -19,9 +20,7 @@ export default function MobileApp() {
           transition={{ duration: 0.5, ease: EASE }}
           className="flex flex-col gap-6"
         >
-          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-white/45">
-            Mobile Apps
-          </p>
+          <Eyebrow tone="dark">Mobile Apps</Eyebrow>
           <h2 className="section-headline text-white max-w-xl">
             Your brand, on their home screen.
           </h2>

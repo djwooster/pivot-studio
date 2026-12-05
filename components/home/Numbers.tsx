@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView, type Variants } from "framer-motion";
+import Eyebrow from "@/components/Eyebrow";
 
 const EASE: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
@@ -36,9 +37,7 @@ export default function Numbers() {
           transition={{ duration: 0.5, ease: EASE }}
           className="mb-16"
         >
-          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-brand mb-4">
-            The Numbers
-          </p>
+          <Eyebrow className="mb-5">The Numbers</Eyebrow>
           <h2 className="section-headline text-ink max-w-3xl">
             What our clients see.
           </h2>

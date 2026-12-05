@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import ArrowButton from "@/components/ArrowButton";
 import { SMS_HREF, PHONE_DISPLAY } from "@/lib/contact";
+import Eyebrow from "@/components/Eyebrow";
 
 const EASE: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
@@ -20,9 +21,7 @@ export default function FinalCTA() {
           transition={{ duration: 0.6, ease: EASE }}
           className="flex flex-col items-start md:items-center gap-8"
         >
-          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-white/45">
-            The First Step
-          </p>
+          <Eyebrow tone="dark">The First Step</Eyebrow>
 
           <h2
             className="font-extrabold text-white text-left md:text-center"

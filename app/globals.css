@@ -11,6 +11,8 @@
   --color-brand-light: #59809a;
   --color-brand-tint: #eef4f7;
   --color-ink: #0a0a0a;
+  /* Signal orange — LEDs and indicator details only, never large areas */
+  --color-signal: #ff5a1f;
 }
 
 @theme inline {
@@ -174,4 +176,18 @@
   .group:hover .cta-text {
     transform: translateX(22px); /* 14px arrow + 8px gap */
   }
+}
+
+/* What We Build — hardware module micro-interactions (played on card hover) */
+@keyframes access-toggle-knob {
+  0%, 100% { transform: translateY(0); }
+  35%, 60% { transform: translateY(-28px); }
+}
+@keyframes access-toggle-led {
+  0%, 100% { opacity: 1; }
+  25%, 65% { opacity: 0; }
+}
+@keyframes icon-press {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(0.96); }
 }

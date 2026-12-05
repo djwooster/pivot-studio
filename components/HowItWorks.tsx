@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView, type Variants } from "framer-motion";
+import Eyebrow from "@/components/Eyebrow";
 
 const EASE: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
@@ -51,9 +52,7 @@ export default function HowItWorks() {
           transition={{ duration: 0.5, ease: EASE }}
           className="mb-16"
         >
-          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-white/45 mb-4">
-            How We Work
-          </p>
+          <Eyebrow tone="dark" className="mb-5">How We Work</Eyebrow>
           <h2 className="section-headline text-white max-w-2xl">
             From first call to launch.
           </h2>
