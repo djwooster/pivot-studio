@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 interface Props {
   href: string;
   children: ReactNode;
-  variant?: "dark" | "light";
+  variant?: "dark" | "light" | "brand";
   external?: boolean;
   className?: string;
   arrowLeft?: string; // left offset matching button's px padding, e.g. "20px"
@@ -30,10 +30,11 @@ export default function ArrowButton({
   arrowLeft = "28px",
 }: Props) {
   const base =
-    "group relative inline-flex items-center justify-center gap-2 font-bold overflow-hidden transition-colors duration-200";
+    "group relative inline-flex items-center justify-center gap-2 font-bold overflow-hidden rounded-lg transition-colors duration-200";
   const variants = {
-    dark: "bg-[#0a0a0a] text-white hover:bg-[#0a0a0a]/85",
-    light: "bg-white text-[#0a0a0a] hover:bg-white/90",
+    dark: "bg-ink text-white hover:bg-ink/85",
+    light: "bg-white text-brand hover:bg-white/90",
+    brand: "bg-brand text-white hover:bg-brand-hover",
   };
 
   return (

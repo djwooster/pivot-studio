@@ -3,13 +3,15 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import ArrowButton from "@/components/ArrowButton";
+import { SMS_HREF } from "@/lib/contact";
 
+// Homepage section anchors — "/#id" works from any route
 const navLinks = [
-  { label: "Apps + Dashboards", href: "/" },
-  { label: "Web Design", href: "/web-design" },
-  { label: "Shop", href: "/shop" },
+  { label: "Work", href: "/#work" },
+  { label: "What we build", href: "/#what-we-build" },
+  { label: "How we work", href: "/#how-we-work" },
+  // { label: "Shop", href: "/shop" }, // digital products — re-enable later
 ];
 
 function HamburgerIcon({ open, color }: { open: boolean; color: string }) {
@@ -17,17 +19,20 @@ function HamburgerIcon({ open, color }: { open: boolean; color: string }) {
     <div className="w-6 h-5 flex flex-col justify-between cursor-pointer" aria-hidden={true}>
       <motion.span
         className="block h-[2px] origin-center"
-        animate={open ? { rotate: 45, y: 9, backgroundColor: color } : { rotate: 0, y: 0, backgroundColor: color }}
+        style={{ backgroundColor: color }}
+        animate={open ? { rotate: 45, y: 9 } : { rotate: 0, y: 0 }}
         transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] as [number, number, number, number] }}
       />
       <motion.span
         className="block h-[2px]"
-        animate={open ? { opacity: 0, scaleX: 0, backgroundColor: color } : { opacity: 1, scaleX: 1, backgroundColor: color }}
+        style={{ backgroundColor: color }}
+        animate={open ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
         transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] as [number, number, number, number] }}
       />
       <motion.span
         className="block h-[2px] origin-center"
-        animate={open ? { rotate: -45, y: -9, backgroundColor: color } : { rotate: 0, y: 0, backgroundColor: color }}
+        style={{ backgroundColor: color }}
+        animate={open ? { rotate: -45, y: -9 } : { rotate: 0, y: 0 }}
         transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] as [number, number, number, number] }}
       />
     </div>
@@ -63,9 +68,9 @@ const itemVariants = {
 };
 
 export default function Nav({ lightText = false }: { lightText?: boolean }) {
-  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [logoHover, setLogoHover] = useState(false);
 
   // Use white text only when lightText is requested AND the nav hasn't scrolled into its white-bg state
   const useLight = lightText && !scrolled && !menuOpen;
@@ -93,46 +98,49 @@ export default function Nav({ lightText = false }: { lightText?: boolean }) {
         <div className="max-w-[90rem] mx-auto px-6 h-16 flex items-center justify-between">
           <Link
             href="/"
-            className="flex items-center gap-2.5 hover:opacity-70 transition-opacity z-10"
+            className="flex items-center gap-2.5 z-10"
             onClick={() => setMenuOpen(false)}
+            onMouseEnter={() => setLogoHover(true)}
+            onMouseLeave={() => setLogoHover(false)}
           >
             <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <rect width="28" height="28" fill={useLight ? "white" : "#0a0a0a"} />
-              <polyline points="9,7 19,14 9,21" stroke={useLight ? "#0a0a0a" : "white"} strokeWidth="3.5" strokeLinecap="square" strokeLinejoin="miter" />
+              <rect width="28" height="28" rx="7" fill={useLight ? "white" : "var(--color-brand)"} />
+              {/* On hover the top arm folds down and the bottom folds up into a horizontal line — same M/L/L structure so they interpolate */}
+              <motion.path
+                initial={false}
+                animate={{ d: logoHover ? "M11.5 14L17.5 14L11.5 14" : "M11.5 8L17.5 14L11.5 20" }}
+                transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] as [number, number, number, number] }}
+                stroke={useLight ? "var(--color-brand)" : "white"}
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
-            <span className={`text-xl font-bold tracking-tight transition-colors duration-300 ${useLight ? "text-white" : "text-[#0a0a0a]"}`}>
+            <span className={`text-xl font-bold tracking-tight transition-colors duration-300 ${useLight ? "text-white" : "text-ink"}`}>
               Pivot Studio
             </span>
           </Link>
 
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`text-sm font-medium underline-offset-[6px] decoration-[1.5px] transition-colors duration-200 ${
-                    isActive ? "underline" : ""
-                  } ${
-                    useLight
-                      ? isActive ? "text-white" : "text-white/70 hover:text-white"
-                      : isActive ? "text-[#0a0a0a]" : "text-[#0a0a0a]/55 hover:text-[#0a0a0a]"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`text-sm font-medium transition-colors duration-200 ${
+                  useLight ? "text-white/70 hover:text-white" : "text-ink/55 hover:text-ink"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
             <ArrowButton
-              href="https://cal.com/djwooster/intro-call"
-              external
-              variant={useLight ? "light" : "dark"}
+              href={SMS_HREF}
+              variant={useLight ? "light" : "brand"}
               className="h-9 px-5 text-sm"
               arrowLeft="20px"
             >
-              See if we&apos;re a fit
+              Send a text
             </ArrowButton>
           </nav>
 
@@ -142,7 +150,7 @@ export default function Nav({ lightText = false }: { lightText?: boolean }) {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
           >
-            <HamburgerIcon open={menuOpen} color={useLight ? "#ffffff" : "#0a0a0a"} />
+            <HamburgerIcon open={menuOpen} color={useLight ? "white" : "var(--color-ink)"} />
           </button>
         </div>
       </header>
@@ -152,7 +160,7 @@ export default function Nav({ lightText = false }: { lightText?: boolean }) {
         {menuOpen && (
           <motion.div
             key="mobile-menu"
-            className="fixed inset-0 z-40 bg-[#0a0a0a] flex flex-col md:hidden"
+            className="fixed inset-0 z-40 bg-brand flex flex-col md:hidden"
             variants={overlayVariants}
             initial="hidden"
             animate="visible"
@@ -166,7 +174,6 @@ export default function Nav({ lightText = false }: { lightText?: boolean }) {
                 animate="visible"
               >
                 {navLinks.map((link) => {
-                  const isActive = pathname === link.href;
                   return (
                     <motion.div key={link.href} variants={itemVariants}>
                       <Link
@@ -174,11 +181,7 @@ export default function Nav({ lightText = false }: { lightText?: boolean }) {
                         onClick={() => setMenuOpen(false)}
                         className="group flex items-center justify-between py-5 border-b border-white/10 text-white"
                       >
-                        <span
-                          className={`text-4xl font-bold tracking-tight leading-none underline-offset-[10px] decoration-2 decoration-white/40 ${
-                            isActive ? "underline" : ""
-                          }`}
-                        >
+                        <span className="text-4xl font-bold tracking-tight leading-none">
                           {link.label}
                         </span>
                         <motion.span
@@ -196,8 +199,8 @@ export default function Nav({ lightText = false }: { lightText?: boolean }) {
                 })}
 
                 <motion.div variants={itemVariants} className="pt-8">
-                  <ArrowButton href="https://cal.com/djwooster/intro-call" external variant="light" className="w-full h-14 text-base" arrowLeft="20px">
-                    See if we&apos;re a fit
+                  <ArrowButton href={SMS_HREF} variant="light" className="w-full h-14 text-base" arrowLeft="20px">
+                    Send a text
                   </ArrowButton>
                 </motion.div>
               </motion.nav>

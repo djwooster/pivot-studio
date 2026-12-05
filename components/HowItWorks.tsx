@@ -8,23 +8,23 @@ const EASE: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 const steps = [
   {
     number: "1",
-    title: "Funnel Map Audit",
-    body: "One call, no prep needed. We dig into how your business actually runs — where time is leaking, what's breaking, and what's holding you back. You leave knowing exactly what to build first.",
+    title: "Discovery",
+    body: "One call. We find where time and money are leaking, and what to build first.",
   },
   {
     number: "2",
     title: "Proposal",
-    body: "You get a fixed price, a real timeline, and a scope you can hold us to. No hourly billing, no scope creep, no surprises. If we say four weeks, we mean four weeks.",
+    body: "A fixed price and a real timeline. No hourly billing, no surprises.",
   },
   {
     number: "3",
     title: "Project",
-    body: "We build it, test it, and ship it. Weekly updates keep you in the loop — and at the end, you have a working system, not a slideshow. Most projects go live in under 30 days.",
+    body: "We build, test, and ship, with weekly updates. Most projects launch in under 30 days.",
   },
   {
     number: "4",
     title: "Ongoing Management",
-    body: "Going live is the beginning, not the end. Stay on retainer and we keep your stack sharp — squashing edge cases, shipping improvements, and building what comes next as your business grows.",
+    body: "We keep improving it as your business grows.",
   },
 ];
 
@@ -43,7 +43,7 @@ export default function HowItWorks() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section className="bg-[#0a0a0a] noise py-28 px-6" id="how-it-works">
+    <section className="bg-brand py-28 px-6 scroll-mt-16" id="how-we-work">
       <div className="max-w-[90rem] mx-auto" ref={ref}>
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -51,7 +51,7 @@ export default function HowItWorks() {
           transition={{ duration: 0.5, ease: EASE }}
           className="mb-16"
         >
-          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-white/35 mb-4">
+          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-white/45 mb-4">
             How We Work
           </p>
           <h2 className="section-headline text-white max-w-2xl">
@@ -69,16 +69,16 @@ export default function HowItWorks() {
             <motion.div
               key={step.number}
               variants={slideUp}
-              className="bg-white/[0.04] border border-white/[0.07] p-8 flex flex-col gap-6"
+              className="rounded-2xl bg-white/[0.06] border border-white/10 p-8 flex flex-col gap-6"
             >
               {/* Number badge */}
-              <span className="w-7 h-7 flex items-center justify-center bg-white/10 text-white text-sm font-bold flex-shrink-0">
+              <span className="w-7 h-7 flex items-center justify-center rounded-md bg-white/15 text-white text-sm font-bold flex-shrink-0">
                 {step.number}
               </span>
 
               <div className="flex flex-col gap-3">
                 <h3 className="text-lg font-bold text-white leading-snug">{step.title}</h3>
-                <p className="text-base text-white/50 leading-relaxed">{step.body}</p>
+                <p className="text-base text-white/60 leading-relaxed">{step.body}</p>
               </div>
             </motion.div>
           ))}

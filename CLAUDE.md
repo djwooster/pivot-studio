@@ -14,6 +14,7 @@
 - `overflow-x: hidden` on a parent **breaks `position: sticky`** — use `overflow-x: clip` instead
 - Sticky requires all ancestors to have `overflow: visible` (the default)
 - Always add `self-start` (or `align-self: start`) to a sticky element inside a grid
+- `rounded-sm/md/lg/xl` are tied to `--radius` in `globals.css` (shadcn theme) — if it's `0`, those classes silently do nothing
 
 ### Framer Motion
 - Elements with active `transform` (x, y, scale, etc.) break `position: sticky` — keep sticky on a plain wrapper div with no motion props
@@ -40,8 +41,11 @@
 
 ## Design Tokens
 - Primary bg: `#ffffff`, text: `#0a0a0a`
-- Dark/contrast sections: `#0a0a0a` bg, white text (HowItWorks, ROIMath, CTA)
-- Border radius: `0` everywhere
-- Hero uses `roi-dashboard.png` (not SVG) — "no images" rule has this exception
+- **Use color tokens, never raw hex** — defined in `@theme` in `app/globals.css`: `brand` (#003c63), `brand-hover`, `brand-light` (labels), `brand-tint` (light bg), `ink` (text). Classes: `bg-brand`, `text-brand/50`, `border-brand/10`; in SVG/inline styles use `var(--color-brand)`. Only exception: static files like `app/icon.svg`
+- No grain/`noise` overlay on brand sections — it shifts the rendered blue away from the token
+- Dark/contrast sections on the homepage: `#003c63` bg, white text (Outcomes, HowItWorks, FinalCTA)
+- Border radius: `rounded-lg` (8px) on buttons/inputs, `rounded-2xl` (16px) on cards; sections stay full-width
+- Homepage CTA is an sms: link — use `SMS_HREF` from `lib/contact.ts`, no cal.com links
+- Homepage hero is headline-only for now (UI animation planned); `roi-dashboard.png` no longer used there
 - No gradients (minor exceptions: fade overlays)
 - Audit palette: `#1A1A1A` text, `#E8E5E0` borders, `#FAFAF9` subtle bg, `#6B6860` secondary text, `#AEAAA4` muted text, `#4a9e6b` / `#2D6A4F` green accents

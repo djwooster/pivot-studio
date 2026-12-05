@@ -16,13 +16,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pivot Studio — AI & Automation Agency",
+  title: "Pivot Studio — Apps, Portals & Automations That Grow Your Business",
   description:
-    "We build AI systems and automation that actually ship. Workflow audits, custom app builds, and monthly retainers for growing businesses.",
+    "We build the apps, client portals, and automations that bring you more customers and take the admin off your plate, so you can grow without hiring.",
   openGraph: {
-    title: "Pivot Studio — AI & Automation Agency",
+    title: "Pivot Studio — Apps, Portals & Automations That Grow Your Business",
     description:
-      "We build AI systems and automation that actually ship.",
+      "More customers, less admin, growth without hiring.",
     type: "website",
   },
 };

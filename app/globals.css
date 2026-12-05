@@ -4,6 +4,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Brand tokens — use these (bg-brand, text-brand/50, var(--color-brand)…), never raw hex */
+@theme {
+  --color-brand: #003c63;
+  --color-brand-hover: #002b48;
+  --color-brand-light: #59809a;
+  --color-brand-tint: #eef4f7;
+  --color-ink: #0a0a0a;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -58,7 +67,7 @@
   --border: rgba(0, 0, 0, 0.1);
   --input: rgba(0, 0, 0, 0.1);
   --ring: rgba(0, 0, 0, 0.3);
-  --radius: 0rem;
+  --radius: 0.5rem;
   --sidebar: #111111;
   --sidebar-foreground: #ffffff;
   --sidebar-primary: #ffffff;
