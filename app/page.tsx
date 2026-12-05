@@ -4,7 +4,7 @@ import TrustedBy from "@/components/home/TrustedBy";
 import Work from "@/components/home/Work";
 import Outcomes from "@/components/home/Outcomes";
 import WhatWeBuild from "@/components/home/WhatWeBuild";
-import MobileApp from "@/components/home/MobileApp";
+// import MobileApp from "@/components/home/MobileApp";
 import HowItWorks from "@/components/HowItWorks";
 import Numbers from "@/components/home/Numbers";
 import About from "@/components/home/About";
@@ -19,7 +19,7 @@ export default function Home() {
       <TrustedBy />
       <Outcomes />
       <WhatWeBuild />
-      <MobileApp />
+      {/* <MobileApp /> */}
       <Work />
       <HowItWorks />
       <Numbers />

@@ -46,6 +46,7 @@
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 2);
 }
 
 :root {
@@ -67,7 +68,7 @@
   --border: rgba(0, 0, 0, 0.1);
   --input: rgba(0, 0, 0, 0.1);
   --ring: rgba(0, 0, 0, 0.3);
-  --radius: 0.5rem;
+  --radius: 0.25rem;
   --sidebar: #111111;
   --sidebar-foreground: #ffffff;
   --sidebar-primary: #ffffff;

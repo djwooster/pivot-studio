@@ -44,7 +44,7 @@
 - **Use color tokens, never raw hex** — defined in `@theme` in `app/globals.css`: `brand` (#003c63), `brand-hover`, `brand-light` (labels), `brand-tint` (light bg), `ink` (text). Classes: `bg-brand`, `text-brand/50`, `border-brand/10`; in SVG/inline styles use `var(--color-brand)`. Only exception: static files like `app/icon.svg`
 - No grain/`noise` overlay on brand sections — it shifts the rendered blue away from the token
 - Dark/contrast sections on the homepage: `#003c63` bg, white text (Outcomes, HowItWorks, FinalCTA)
-- Border radius: `rounded-lg` (8px) on buttons/inputs, `rounded-2xl` (16px) on cards; sections stay full-width
+- Border radius: `rounded-lg` (4px) on buttons/inputs, `rounded-2xl` (8px) on cards; sections stay full-width. Scale is driven by `--radius` in `globals.css` (`--radius-2xl` = 2× it)
 - Homepage CTA is an sms: link — use `SMS_HREF` from `lib/contact.ts`, no cal.com links
 - Homepage hero is headline-only for now (UI animation planned); `roi-dashboard.png` no longer used there
 - No gradients (minor exceptions: fade overlays)

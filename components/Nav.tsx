@@ -116,7 +116,7 @@ export default function Nav({ lightText = false }: { lightText?: boolean }) {
                 strokeLinejoin="round"
               />
             </svg>
-            <span className={`text-xl font-bold tracking-tight transition-colors duration-300 ${useLight ? "text-white" : "text-ink"}`}>
+            <span className={`text-xl font-bold tracking-tight transition-colors duration-300 ${useLight ? "text-white" : "text-brand"}`}>
               Pivot Studio
             </span>
           </Link>
