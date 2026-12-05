@@ -3,6 +3,7 @@
 import { useRef, type ReactNode } from "react";
 import { motion, useInView, useReducedMotion, type Variants } from "framer-motion";
 import Eyebrow from "@/components/Eyebrow";
+import { AppIcon, Notification, SYSTEM_FONT } from "@/components/home/device";
 
 const EASE: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
@@ -55,33 +56,6 @@ function AccessToggle() {
 
 /* ── FIG 02: Phone corner ───────────────────────────────────────────────── */
 
-// iOS icon shape: superellipse (n=5) sampled into a smooth polygon in a 100×100 box
-const SQUIRCLE = (() => {
-  const n = 5;
-  const pts: string[] = [];
-  for (let i = 0; i < 160; i++) {
-    const t = (i / 160) * Math.PI * 2;
-    const c = Math.cos(t), s = Math.sin(t);
-    const x = 50 + 50 * Math.sign(c) * Math.abs(c) ** (2 / n);
-    const y = 50 + 50 * Math.sign(s) * Math.abs(s) ** (2 / n);
-    pts.push(`${x.toFixed(2)} ${y.toFixed(2)}`);
-  }
-  return `M${pts.join("L")}Z`;
-})();
-
-// iOS system font for the "real device" illustrations (FIG 02, FIG 03)
-const SYSTEM_FONT = '-apple-system, "SF Pro Text", BlinkMacSystemFont, sans-serif';
-
-// "Your App" icon: white squircle with a made-up mark (one fluid, chunky S-curve with round ends)
-function AppIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 100 100" className={className}>
-      <path d={SQUIRCLE} fill="white" stroke="black" strokeOpacity="0.08" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-      <path d="M34 30C34 58 66 42 66 70" fill="none" stroke="black" strokeWidth="21" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 // Cropped bottom-left corner of a phone bleeding off the top and right of the panel,
 // with a single "Your App" icon on the home screen. The icon does an iOS-style press on card hover.
 function PhoneCorner() {
@@ -109,33 +83,6 @@ function PhoneCorner() {
 }
 
 /* ── FIG 03: Notifications over a "Today" sales tile ────────────────────── */
-
-function Notification({
-  title,
-  time,
-  detail,
-  className = "",
-}: {
-  title: string;
-  time: string;
-  detail: string;
-  className?: string;
-}) {
-  return (
-    <div
-      className={`absolute flex items-center gap-2.5 rounded-[20px] border border-black/5 bg-white/80 px-3 py-2.5 shadow-[0_10px_24px_-10px_rgba(0,0,0,0.3),0_2px_6px_rgba(0,0,0,0.06)] backdrop-blur-md transition-all duration-300 ease-out motion-reduce:transition-none ${className}`}
-    >
-      <AppIcon className="size-7 shrink-0 drop-shadow-[0_1px_2px_rgba(0,0,0,0.12)]" />
-      <div className="min-w-0 flex-1 leading-tight">
-        <div className="flex items-baseline justify-between gap-2">
-          <span className="truncate text-[12px] font-semibold text-ink">{title}</span>
-          <span className="shrink-0 text-[10px] text-ink/45">{time}</span>
-        </div>
-        <span className="block truncate text-[11.5px] text-ink/70">{detail}</span>
-      </div>
-    </div>
-  );
-}
 
 // Notifications sit on the left, overlapping the tile's top-left corner. The tile's content is padded
 // to start just right of them (282px from the panel edge), so it crops on narrow screens instead of hiding.
@@ -177,14 +124,150 @@ function StoreNotifications() {
         title="Membership renewed"
         time="2m ago"
         detail="Monthly · $49/mo"
-        className="left-8 top-[96px] w-[236px] group-hover:opacity-60"
+        className="absolute left-8 top-[96px] w-[236px] group-hover:opacity-60"
       />
       <Notification
         title="Payment received"
         time="now"
         detail="Training program · $129"
-        className="left-5 top-[38px] w-[248px] group-hover:translate-y-1"
+        className="absolute left-5 top-[38px] w-[248px] group-hover:translate-y-1"
       />
+    </div>
+  );
+}
+
+/* ── FIG 04: Quiz result ────────────────────────────────────────────────── */
+
+// Result card centered with 32px+ clearance; a faded step card peeks out behind it.
+// Hover: card lifts 2px and the button does a quick press.
+function QuizResult() {
+  return (
+    <div className="absolute inset-0 flex items-center justify-center" style={{ fontFamily: SYSTEM_FONT }}>
+      <div className="relative w-[232px]">
+        {/* Previous quiz step, peeking out on the right */}
+        <div className="absolute inset-0 translate-x-4 rotate-3 scale-95 rounded-2xl border border-black/5 bg-white/60 shadow-[0_8px_20px_-12px_rgba(0,0,0,0.25)]" />
+        <div className="relative rounded-2xl border border-black/5 bg-white p-3.5 shadow-[0_16px_32px_-14px_rgba(0,0,0,0.3),0_2px_6px_rgba(0,0,0,0.05)] transition-transform duration-300 ease-out group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+          <div className="flex items-center gap-2">
+            <span className="h-1 flex-1 rounded-full bg-signal" />
+            <span className="text-[9px] text-ink/45">Quiz complete</span>
+          </div>
+          <p className="mt-3 text-[10px] text-ink/45">Your plan</p>
+          <p className="text-[17px] font-bold leading-tight tracking-tight text-ink">12-Week Strength</p>
+          <p className="mt-0.5 whitespace-nowrap text-[10.5px] text-ink/55">3 workouts a week · Beginner friendly</p>
+          <div className="mt-3 rounded-full bg-ink py-1.5 text-center text-[11px] font-semibold text-white group-hover:animate-[icon-press_0.45s_ease-out] motion-reduce:group-hover:animate-none">
+            Get started →
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── FIG 05: Spreadsheet → app ──────────────────────────────────────────── */
+
+// Muted, tilted spreadsheet in the background; a clean "Clients" app card in front.
+// Hover: the spreadsheet fades and blurs, the app card lifts 2px.
+function SheetToApp() {
+  const sheet = [
+    ["Name", "Status", "Notes"],
+    ["Client??", "paid?", "FOLLOW UP"],
+    ["sarah k", "$$", "call tues"],
+    ["Marcus", "???", "invoice??"],
+    ["priya - new", "", "see email"],
+    ["", "pending", ""],
+  ];
+  const clients = [
+    { name: "Sarah K.", initials: "SK", status: "Active", pill: "bg-green-50 text-green-700" },
+    { name: "Marcus T.", initials: "MT", status: "Paid", pill: "bg-zinc-100 text-ink/60" },
+    { name: "Priya L.", initials: "PL", status: "Follow up", pill: "bg-signal/10 text-orange-700" },
+  ];
+  return (
+    <div className="absolute inset-0 overflow-hidden" style={{ fontFamily: SYSTEM_FONT }}>
+      {/* Before: spreadsheet */}
+      <div className="absolute -left-5 top-10 w-[270px] -rotate-[4deg] border border-zinc-200 bg-white/80 opacity-80 transition-all duration-300 ease-out group-hover:opacity-50 group-hover:blur-[1.5px] motion-reduce:transition-none">
+        <div className="grid grid-cols-[22px_repeat(3,1fr)] text-[9.5px] text-ink/40">
+          {["", "A", "B", "C"].map((c) => (
+            <span key={c || "corner"} className="h-5 border-b border-r border-zinc-200 bg-zinc-50 text-center leading-5">{c}</span>
+          ))}
+          {sheet.map((row, r) => (
+            <div key={r} className="contents">
+              <span className="h-6 border-b border-r border-zinc-200 bg-zinc-50 text-center leading-6">{r + 1}</span>
+              {row.map((cell, c) => (
+                <span
+                  key={c}
+                  className={`h-6 truncate border-b border-r border-zinc-200 px-1.5 leading-6 ${r === 2 && c === 2 ? "bg-yellow-100" : ""} ${r === 0 ? "font-semibold" : ""}`}
+                >
+                  {cell}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+        {/* Sticky note */}
+        <div className="absolute left-[118px] top-[96px] size-[58px] rotate-6 bg-yellow-200/90 p-1.5 text-[9px] italic leading-tight text-ink/50 shadow-[0_4px_8px_-2px_rgba(0,0,0,0.15)]">
+          who owes $??
+        </div>
+      </div>
+
+      {/* After: app card */}
+      <div className="absolute right-5 top-[44px] w-[200px] rounded-2xl border border-black/5 bg-white p-3 shadow-[0_18px_36px_-14px_rgba(0,0,0,0.3),0_2px_6px_rgba(0,0,0,0.05)] transition-transform duration-300 ease-out group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+        <p className="mb-2 text-[12px] font-semibold text-ink">Clients</p>
+        <div className="flex flex-col divide-y divide-zinc-100">
+          {clients.map((c) => (
+            <div key={c.name} className="flex items-center gap-2 py-1.5">
+              <span className="flex size-6 items-center justify-center rounded-full bg-zinc-100 text-[8.5px] font-semibold text-ink/55">
+                {c.initials}
+              </span>
+              <span className="flex-1 text-[11.5px] text-ink">{c.name}</span>
+              <span className={`rounded-full px-2 py-0.5 text-[9.5px] font-medium ${c.pill}`}>{c.status}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── FIG 06: Autopilot module ───────────────────────────────────────────── */
+
+// Same body as FIG 01: slide switch set to AUTO (LED lit) + a 3-digit odometer.
+// Hover: the last digit rolls 8 → 9.
+function AutopilotModule() {
+  const label = "font-mono text-[9px] uppercase tracking-[0.14em]";
+  const digitTile =
+    "flex h-9 w-7 items-center justify-center overflow-hidden rounded-md bg-zinc-50 font-mono text-lg font-semibold tabular-nums text-ink shadow-[inset_0_1px_0_white,0_2px_3px_rgba(0,0,0,0.12),0_0_0_1px_rgba(0,0,0,0.06)]";
+  return (
+    <div className={`${moduleBody} flex items-center gap-5 px-7 py-5`}>
+      <Screws />
+      {/* Slide switch */}
+      <div className="flex h-14 flex-col justify-between">
+        <span className={`${label} text-ink/45`}>Manual</span>
+        <span className={`${label} flex items-center gap-1.5 font-semibold text-ink/75`}>
+          Auto
+          <Led />
+        </span>
+      </div>
+      <div className="h-14 w-5 rounded-md bg-ink p-0.5 shadow-[inset_0_2px_4px_rgba(0,0,0,0.5)]">
+        <span className="mt-[26px] block h-6 w-full rounded-[4px] bg-white shadow-[0_2px_3px_rgba(0,0,0,0.35),inset_0_-1px_1px_rgba(0,0,0,0.12)]" />
+      </div>
+
+      <span className="h-14 w-px bg-zinc-200" />
+
+      {/* Odometer */}
+      <div className="flex flex-col items-center gap-1.5">
+        <div className="flex gap-1">
+          <span className={digitTile}>2</span>
+          <span className={digitTile}>4</span>
+          {/* Last digit: an 8-over-9 strip pinned to the top, rolled up half its height on hover */}
+          <span className={digitTile.replace("items-center", "items-start")}>
+            <span className="flex flex-col transition-transform duration-300 ease-out group-hover:-translate-y-1/2 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+              <span className="flex h-9 items-center">8</span>
+              <span className="flex h-9 items-center">9</span>
+            </span>
+          </span>
+        </div>
+        <span className={`${label} text-[8px] text-ink/55`}>Tasks done</span>
+      </div>
     </div>
   );
 }
@@ -195,17 +278,16 @@ type Item = {
   title: string;
   body: string;
   figLabel: string;
-  tag?: string;
-  illustration: ReactNode | null; // null = illustration not built yet
+  illustration: ReactNode;
 };
 
 const items: Item[] = [
-  { title: "Websites with logins", body: "A site that sells, with a members area built in.", figLabel: "Fig 01", tag: "Access", illustration: <AccessToggle /> },
-  { title: "Mobile apps", body: "Your brand on your clients' home screens.", figLabel: "Fig 02", tag: "Device", illustration: <PhoneCorner /> },
+  { title: "Websites with logins", body: "A site that sells, with booking and a members area built in.", figLabel: "Fig 01", illustration: <AccessToggle /> },
+  { title: "Mobile apps", body: "Your brand on your clients' home screens.", figLabel: "Fig 02", illustration: <PhoneCorner /> },
   { title: "Online store & memberships", body: "One-time sales and monthly memberships, built right into your site.", figLabel: "Fig 03", illustration: <StoreNotifications /> },
-  { title: "Booking & scheduling", body: "Clients book and pay without the back-and-forth.", figLabel: "Fig 04", tag: "Schedule", illustration: null },
-  { title: "Reporting & analytics", body: "See what's working at a glance.", figLabel: "Fig 05", tag: "Metrics", illustration: null },
-  { title: "AI & automations", body: "Follow-ups, reminders, and admin on autopilot.", figLabel: "Fig 06", tag: "Autopilot", illustration: null },
+  { title: "Quizzes & lead capture", body: "A quiz that recommends the right plan and turns visitors into leads.", figLabel: "Fig 04", illustration: <QuizResult /> },
+  { title: "Custom software & marketplaces", body: "If you run it on spreadsheets, we can turn it into an app. From internal tools to full marketplaces.", figLabel: "Fig 05", illustration: <SheetToApp /> },
+  { title: "AI & automations", body: "Follow-ups, reminders, and admin on autopilot.", figLabel: "Fig 06", illustration: <AutopilotModule /> },
 ];
 
 /* ── Card ───────────────────────────────────────────────────────────────── */
@@ -217,15 +299,10 @@ function ModuleCard({ item, variants }: { item: Item; variants: Variants }) {
       className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white"
     >
       <div className="relative h-[220px] shrink-0 border-b border-dotted border-zinc-300 bg-zinc-100" aria-hidden="true">
-        {/* Labels sit above the illustration (FIG 02's phone bleeds underneath them) */}
+        {/* Label sits above the illustration (some figures bleed underneath it) */}
         <span className="absolute left-4 top-3.5 z-10 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/60">
           {item.figLabel}
         </span>
-        {item.tag && (
-          <span className="absolute right-4 top-3.5 z-10 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/60">
-            {item.tag}
-          </span>
-        )}
         <div className="flex h-full items-center justify-center px-6 pt-6">{item.illustration}</div>
       </div>
 

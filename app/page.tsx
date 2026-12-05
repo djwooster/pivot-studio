@@ -14,7 +14,7 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <main className="bg-white text-[#0a0a0a]" style={{ overflowX: "clip" }}>
-      <Nav lightText />
+      <Nav />
       <Hero />
       <TrustedBy />
       <Outcomes />
