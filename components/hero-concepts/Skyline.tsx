@@ -34,9 +34,44 @@ const PILL_H = 32;
 const pillWidth = (it: PillItem) => 52 + 7.4 * (it.label.length + (it.to?.length ?? 0));
 
 type Col = { x: number; rows: number; u: number };
-type Scene = { s: number; base: number; maxRows: number; cols: Col[]; tallest: number; pills: PillSpec[] };
+type Scene = {
+  s: number;
+  r: number; // dot radius
+  edge: boolean; // fade the outer columns (desktop only; mobile runs edge to edge)
+  base: number;
+  maxRows: number;
+  cols: Col[];
+  tallest: number;
+  pills: PillSpec[];
+};
+
+// Mobile: 11 buildings, each two dots wide with a one-dot gap, spanning the full width
+const MOBILE_BUILDINGS = 11;
+
+function mobileScene(w: number, h: number): Scene {
+  const s = w / (MOBILE_BUILDINGS * 3 - 1);
+  const x0 = s / 2;
+  const base = h - s * 0.5;
+  const maxRows = Math.floor((h * 0.84) / s);
+  const tallestB = MOBILE_BUILDINGS - 2;
+  const cols: Col[] = [];
+  let tallest = 0;
+  for (let b = 0; b < MOBILE_BUILDINGS; b++) {
+    const tb = b / (MOBILE_BUILDINGS - 1);
+    const trend = 0.14 + 0.72 * Math.pow(tb, 1.2) + (hash(b * 7.7 + 1) - 0.5) * 0.16;
+    const rows = b === tallestB ? maxRows : Math.max(2, Math.round(maxRows * clamp(trend, 0.1, 0.85)));
+    for (let k = 0; k < 3; k++) {
+      const x = x0 + (b * 3 + k) * s;
+      if (x > w) break;
+      if (b === tallestB && k === 0) tallest = cols.length;
+      cols.push({ x, rows: k < 2 ? rows : 0, u: x / w });
+    }
+  }
+  return { s, r: s * 0.2, edge: false, base, maxRows, cols, tallest, pills: [] };
+}
 
 const scene = memoScene((w, h): Scene => {
+  if (w < 768) return mobileScene(w, h);
   const s = spacing(w);
   const n = Math.floor(Math.min(w * 0.92, 1180) / s);
   const x0 = (w - (n - 1) * s) / 2;
@@ -86,6 +121,8 @@ const scene = memoScene((w, h): Scene => {
 
   return {
     s,
+    r: s * 0.17,
+    edge: true,
     base,
     maxRows,
     cols,
@@ -102,12 +139,12 @@ const batch = new DotBatch();
 
 const draw: DrawFn = (ctx, { w, h, t, c, mobile }) => {
   const sc = scene(w, h);
-  const r = sc.s * 0.17;
+  const r = sc.r;
 
   sc.cols.forEach((col, i) => {
     // Columns build dot by dot, left → right
     const built = builtRows(t, col.u);
-    const fe = edgeFade(col.x, w, 0.06);
+    const fe = sc.edge ? edgeFade(col.x, w, 0.06) : 1;
     const done = built >= col.rows;
 
     for (let k = 0; k < sc.maxRows; k++) {
@@ -150,7 +187,6 @@ export default function Skyline() {
       canvasRef={canvasRef}
       size={size}
       pills={pills}
-      items={ITEMS}
       delay={PILL_DELAY}
       stagger={STAGGER}
     />

@@ -25,7 +25,7 @@ export default function FinalCTA() {
 
           <h2
             className="font-extrabold text-white text-left md:text-center"
-            style={{ fontSize: "clamp(28px, 3.2vw, 48px)", letterSpacing: "-0.03em", lineHeight: 1.08 }}
+            style={{ fontSize: "clamp(24px, 3.2vw, 48px)", letterSpacing: "-0.03em", lineHeight: 1.08 }}
           >
             Tell us what&apos;s slowing you down.
           </h2>

@@ -72,7 +72,6 @@ export function ConceptFrame({
   canvasRef,
   size,
   pills,
-  items,
   delay,
   stagger = 0.15,
   float = false,
@@ -81,8 +80,6 @@ export function ConceptFrame({
   canvasRef: RefObject<HTMLCanvasElement | null>;
   size: { w: number; h: number };
   pills: PillSpec[];
-  /** Mobile row contents; defaults to the plain outcome labels. */
-  items?: PillItem[];
   /** Seconds before the first pill appears — matches the canvas timeline. */
   delay: number;
   stagger?: number;
@@ -90,19 +87,11 @@ export function ConceptFrame({
   float?: boolean;
 }) {
   const reduce = useReducedMotion() ?? false;
-  const accent = pills.find((p) => p.accent)?.label;
-  const row = items ?? LABELS.map((l) => ({ label: l, accent: l === accent }));
 
   return (
     <div className="w-full">
-      {/* Mobile: compact row above the visual, no connectors */}
-      <div className="mb-6 flex flex-wrap justify-center gap-2 px-6 md:hidden">
-        {row.map((it) => (
-          <Pill key={it.label} {...it} />
-        ))}
-      </div>
-
-      <div ref={wrapRef} className="relative h-[320px] w-full md:h-[460px]">
+      {/* Pills and connectors are desktop-only (not rendered at all below 768px) */}
+      <div ref={wrapRef} className="relative h-[220px] w-full md:h-[460px]">
         <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
 
         {size.w >= 768 && (
