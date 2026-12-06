@@ -16,9 +16,30 @@ function LinkedInIcon({ className = "" }: { className?: string }) {
   );
 }
 
+// X (formerly Twitter) logo
+function XIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
+// Substack logo (bookmark glyph)
+function SubstackIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z" />
+    </svg>
+  );
+}
+
 // Add more profiles here (e.g. Instagram, YouTube) — each renders as an icon button
+// TODO: confirm the X and Substack URLs (guessed from the LinkedIn handle)
 const socials = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/djwooster/", Icon: LinkedInIcon },
+  { label: "X (Twitter)", href: "https://x.com/djwooster", Icon: XIcon },
+  { label: "Substack", href: "https://djwooster.substack.com", Icon: SubstackIcon },
 ];
 
 const EASE: [number, number, number, number] = [0.25, 0.1, 0.25, 1];

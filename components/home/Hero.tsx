@@ -37,7 +37,7 @@ const INTERVAL = 1200;
 
 function StatusBar() {
   return (
-    <div className="absolute inset-x-0 top-0 flex h-12 items-center justify-between px-6 text-[14px] font-semibold text-ink lg:px-9">
+    <div className="absolute inset-x-0 top-0 flex h-12 items-center justify-between px-6 text-[14px] font-semibold text-ink md:px-8">
       <span>9:41</span>
       <span className="flex items-center gap-1.5">
         {/* Signal */}
@@ -66,11 +66,11 @@ function StatusBar() {
 
 function HomeScreenGrid() {
   return (
-    <div className="absolute inset-x-5 top-[262px] grid grid-cols-4 gap-x-4 gap-y-5 lg:inset-x-7 lg:top-[270px] lg:gap-x-5">
+    <div className="absolute inset-x-5 top-[262px] grid grid-cols-4 gap-x-4 gap-y-5 md:inset-x-7 md:top-[270px] md:gap-x-5">
       {/* Your App — first slot, the only real icon */}
       <div className="flex flex-col items-center gap-1.5">
         <AppIcon className="aspect-square w-full drop-shadow-[0_3px_6px_rgba(0,0,0,0.14)]" />
-        <span className="text-[11px] leading-none text-ink/85 lg:text-[12px]">Your App</span>
+        <span className="text-[11px] leading-none text-ink/85 md:text-[12px]">Your App</span>
       </div>
       {/* Blank placeholders so Your App stands out */}
       {Array.from({ length: 15 }, (_, i) => (
@@ -104,17 +104,17 @@ function HeroPhone() {
   return (
     <div
       aria-hidden="true"
-      className="h-[650px] w-[300px] rounded-[48px] bg-gradient-to-br from-neutral-600 via-neutral-800 to-neutral-900 p-[3px] shadow-[0_50px_90px_-30px_rgba(0,0,0,0.35),0_12px_24px_-12px_rgba(0,0,0,0.2)] lg:h-[868px] lg:w-[400px] lg:rounded-[60px]"
+      className="h-[650px] w-[300px] rounded-[48px] bg-gradient-to-br from-neutral-600 via-neutral-800 to-neutral-900 p-[3px] shadow-[0_50px_90px_-30px_rgba(0,0,0,0.35),0_12px_24px_-12px_rgba(0,0,0,0.2)] md:h-[816px] md:w-[376px] md:rounded-[58px]"
       style={{ fontFamily: SYSTEM_FONT }}
     >
-      <div className="h-full rounded-[45px] bg-black p-[7px] lg:rounded-[57px] lg:p-2">
-        <div className="relative h-full overflow-hidden rounded-[38px] bg-gradient-to-b from-stone-200 to-stone-300 lg:rounded-[49px]">
+      <div className="h-full rounded-[45px] bg-black p-[7px] md:rounded-[55px] md:p-2">
+        <div className="relative h-full overflow-hidden rounded-[38px] bg-gradient-to-b from-stone-200 to-stone-300 md:rounded-[47px]">
           <StatusBar />
           {/* Dynamic Island */}
-          <span className="absolute left-1/2 top-3 h-7 w-[84px] -translate-x-1/2 rounded-full bg-black lg:w-28" />
+          <span className="absolute left-1/2 top-3 h-7 w-[84px] -translate-x-1/2 rounded-full bg-black md:w-28" />
 
           {/* Notification stack */}
-          <div className="absolute inset-x-3 top-[58px] lg:inset-x-4">
+          <div className="absolute inset-x-3 top-[58px] md:inset-x-4">
             {arrived.map((n, j) => {
               const age = count - 1 - j;
               const slot = SLOTS[age];
@@ -150,35 +150,45 @@ function HeroPhone() {
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-white" id="home">
-      {/* min-h (not h) so the copy can grow the hero; the phone just crops at whatever the bottom is */}
-      <div className="mx-auto grid max-w-[90rem] px-6 md:min-h-[600px] md:grid-cols-2 lg:min-h-[max(85vh,640px)] md:gap-12">
-        {/* Copy */}
-        <div className="flex flex-col justify-center pt-[120px] pb-14 md:pt-28 md:pb-20">
-          <motion.h1
-            {...fadeUp(0.1)}
-            className="font-semibold text-ink leading-[1.08] tracking-[-0.03em] mb-6"
-            style={{ fontSize: "clamp(40px, 5.5vw, 96px)", textWrap: "balance" }}
-          >
-            Apps and websites that grow your business.
-          </motion.h1>
-          <motion.p {...fadeUp(0.25)} className="mb-10 max-w-md text-lg text-ink/55 md:text-xl">
-            We build the systems that run the busywork for you.
-          </motion.p>
-          <motion.div {...fadeUp(0.4)}>
-            <ArrowButton href={SMS_HREF} variant="brand" className="w-full sm:w-auto h-14 px-8 text-base">
-              Send us a text
-            </ArrowButton>
-          </motion.div>
-        </div>
+      <div className="mx-auto flex max-w-[90rem] flex-col items-center px-6 pt-[112px] text-center md:pt-[120px]">
+        <motion.h1
+          {...fadeUp(0.1)}
+          className="max-w-[900px] font-semibold leading-[1.05] tracking-[-0.03em] text-ink"
+          style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)", textWrap: "balance" }}
+        >
+          Apps and websites <br className="hidden md:block" />
+          that grow your business.
+        </motion.h1>
+        <motion.p
+          {...fadeUp(0.25)}
+          className="mt-5 max-w-xl text-lg text-ink/55 md:text-xl"
+          style={{ textWrap: "balance" }}
+        >
+          We build the systems that run the busywork for you.
+        </motion.p>
+        <motion.div {...fadeUp(0.4)} className="mt-8 w-full max-w-[320px] sm:w-auto sm:max-w-none">
+          <ArrowButton href={SMS_HREF} variant="brand" className="w-full sm:w-auto h-14 px-8 text-base">
+            Send us a text
+          </ArrowButton>
+        </motion.div>
 
-        {/* Phone — cropped by the bottom of the hero */}
-        {/* md+: phone is absolutely positioned so it never adds height — the copy sets the hero height */}
-        <div className="relative flex h-[470px] justify-center md:h-auto">
-          <div className="pt-2 md:absolute md:inset-0 md:flex md:justify-end md:pt-[110px] md:pr-4 lg:pr-12">
+        {/* Crop window: shows status bar → Your App row. The phone is taller and overflows it;
+            the section's overflow-hidden cuts it off at the bottom. */}
+        <div className="relative mt-16 h-[360px] w-full md:h-[400px]">
+          {/* Faint glow to lift the phone off the white */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-10 h-[420px] w-[640px] -translate-x-1/2 rounded-full"
+            style={{ background: "radial-gradient(closest-side, rgba(0,0,0,0.05), transparent)" }}
+          />
+          <div className="absolute left-1/2 top-0 -translate-x-1/2">
             <HeroPhone />
           </div>
         </div>
       </div>
+
+      {/* Soft fade where the phone meets the bottom edge */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[60px] bg-gradient-to-t from-white to-transparent" />
     </section>
   );
 }

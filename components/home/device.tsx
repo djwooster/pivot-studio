@@ -43,7 +43,7 @@ export function Notification({
 }) {
   return (
     <div
-      className={`flex items-center gap-2.5 rounded-[20px] border border-black/5 bg-white/80 px-3 py-2.5 shadow-[0_10px_24px_-10px_rgba(0,0,0,0.3),0_2px_6px_rgba(0,0,0,0.06)] backdrop-blur-md transition-all duration-300 ease-out motion-reduce:transition-none ${className}`}
+      className={`flex items-center gap-2.5 rounded-[20px] text-left border border-black/5 bg-white/80 px-3 py-2.5 shadow-[0_10px_24px_-10px_rgba(0,0,0,0.3),0_2px_6px_rgba(0,0,0,0.06)] backdrop-blur-md transition-all duration-300 ease-out motion-reduce:transition-none ${className}`}
     >
       <AppIcon className={`${large ? "size-8" : "size-7"} shrink-0 drop-shadow-[0_1px_2px_rgba(0,0,0,0.12)]`} />
       <div className="min-w-0 flex-1 leading-tight">
