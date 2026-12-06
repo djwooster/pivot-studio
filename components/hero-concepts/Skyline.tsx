@@ -1,0 +1,124 @@
+"use client";
+
+import { ConceptFrame, type PillSpec } from "./Frame";
+import {
+  DotBatch,
+  anchorDot,
+  clamp,
+  dot,
+  edgeFade,
+  glow,
+  hash,
+  memoScene,
+  spacing,
+  useDotCanvas,
+  type DrawFn,
+} from "./dots";
+
+const PILL_DELAY = 2.4;
+const STAGGER = 0.15;
+
+type Col = { x: number; rows: number; u: number };
+type Scene = { s: number; base: number; maxRows: number; cols: Col[]; tallest: number; pills: PillSpec[] };
+
+const scene = memoScene((w, h): Scene => {
+  const s = spacing(w);
+  const n = Math.floor(Math.min(w * 0.92, 1180) / s);
+  const x0 = (w - (n - 1) * s) / 2;
+  const base = h - s * 0.5;
+  const maxRows = Math.floor((h * 0.84) / s);
+
+  // Buildings: runs of 2–6 columns sharing a height, trending upward left → right
+  const cols: Col[] = [];
+  for (let i = 0, b = 0; i < n; b++) {
+    const width = 2 + Math.floor(hash(b * 3.1) * 5);
+    const trend = 0.1 + 0.78 * Math.pow(i / (n - 1), 1.3);
+    const rows = Math.max(2, Math.round(maxRows * clamp(trend + (hash(b * 7.7 + 1) - 0.5) * 0.26, 0.06, 0.9)));
+    for (let k = 0; k < width && i < n; k++, i++) cols.push({ x: x0 + i * s, rows, u: i / (n - 1) });
+    if (hash(b * 5.3 + 2) < 0.35 && i < n) {
+      cols.push({ x: x0 + i * s, rows: 0, u: i / (n - 1) });
+      i++;
+    }
+  }
+
+  const nearest = (u: number) =>
+    cols.reduce((best, c, i) => (c.rows > 0 && Math.abs(c.u - u) < Math.abs(cols[best].u - u) ? i : best), 0);
+
+  // Make the building near 84% the tallest, and anchor on its middle column
+  const ti = nearest(0.84);
+  const runRows = cols[ti].rows;
+  let lo = ti;
+  let hi = ti;
+  while (lo > 0 && cols[lo - 1].rows === runRows) lo--;
+  while (hi < cols.length - 1 && cols[hi + 1].rows === runRows) hi++;
+  for (let i = lo; i <= hi; i++) cols[i].rows = maxRows;
+  const tallest = Math.round((lo + hi) / 2);
+
+  const top = (i: number) => ({ ax: cols[i].x, ay: base - (cols[i].rows - 1) * s });
+  const a = top(nearest(0.24));
+  const b = top(nearest(0.52));
+  const c = top(tallest);
+  const left = (x: number) => Math.max(100, x);
+
+  return {
+    s,
+    base,
+    maxRows,
+    cols,
+    tallest,
+    pills: [
+      { label: "Less admin", x: left(a.ax - 150), y: a.ay - 56, ...a, path: "hv" },
+      { label: "More customers", x: left(b.ax - 150), y: b.ay - 56, ...b, path: "hv" },
+      { label: "Growth without hiring", accent: true, x: left(c.ax - 170), y: Math.max(26, c.ay - 44), ...c, path: "hv" },
+    ],
+  };
+});
+
+const batch = new DotBatch();
+
+const draw: DrawFn = (ctx, { w, h, t, c, mobile }) => {
+  const sc = scene(w, h);
+  const r = sc.s * 0.17;
+
+  sc.cols.forEach((col, i) => {
+    // Columns build dot by dot, left → right
+    const built = (t - 0.15 - col.u * 1.5) * 34;
+    const fe = edgeFade(col.x, w, 0.06);
+    const done = built >= col.rows;
+
+    for (let k = 0; k < sc.maxRows; k++) {
+      const y = sc.base - k * sc.s;
+      const appear = k < col.rows ? clamp(built - k) : 0;
+      if (appear > 0) {
+        if (i === sc.tallest && k === col.rows - 1) continue; // drawn in orange below
+        let a = 0.12 + 0.42 * (k / (sc.maxRows - 1));
+        if (done && k >= col.rows - 2) a += 0.14 * (0.5 + 0.5 * Math.sin(t * 1.3 + i * 0.9 + k));
+        batch.add(col.x, y, r, a * appear * fe);
+      } else {
+        // Unlit matrix above the columns, fading upward
+        batch.add(col.x, y, r * 0.8, 0.07 * (1 - k / sc.maxRows) * fe);
+      }
+    }
+  });
+  batch.flush(ctx, c.navy);
+
+  // Tallest column's top dot: slow orange pulse
+  const tc = sc.cols[sc.tallest];
+  const topY = sc.base - (tc.rows - 1) * sc.s;
+  const on = clamp((t - 0.15 - tc.u * 1.5) * 34 - (tc.rows - 1));
+  const pulse = 0.5 + 0.5 * Math.sin((t * Math.PI * 2) / 2.6);
+  glow(ctx, tc.x, topY, 16 + 6 * pulse, c.orange, (0.26 + 0.14 * pulse) * on);
+  dot(ctx, tc.x, topY, r * 1.5, c.orange, 0.95 * on);
+
+  if (!mobile) {
+    sc.pills.slice(0, 2).forEach((p, i) => {
+      anchorDot(ctx, p.ax!, p.ay!, c.navy, clamp((t - PILL_DELAY - 0.9 - i * STAGGER) / 0.4) * 0.7);
+    });
+  }
+};
+
+export default function Skyline() {
+  const { wrapRef, canvasRef, size } = useDotCanvas(draw, 6);
+  const pills = size.w ? scene(size.w, size.h).pills : [];
+  return <ConceptFrame wrapRef={wrapRef} canvasRef={canvasRef} size={size} pills={pills} delay={PILL_DELAY} stagger={STAGGER} />;
+}
