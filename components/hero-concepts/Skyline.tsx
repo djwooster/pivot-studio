@@ -15,7 +15,11 @@ import {
   type DrawFn,
 } from "./dots";
 
-const PILL_DELAY = 2.4;
+const PILL_DELAY = 1.5;
+// Columns build left → right: column at u starts at u * SWEEP seconds, rising ROW_RATE dots per second
+const SWEEP = 1.0;
+const ROW_RATE = 48;
+const builtRows = (t: number, u: number) => (t - u * SWEEP) * ROW_RATE;
 const STAGGER = 0.15;
 
 // Low, middle, top (top is the orange one)
@@ -102,7 +106,7 @@ const draw: DrawFn = (ctx, { w, h, t, c, mobile }) => {
 
   sc.cols.forEach((col, i) => {
     // Columns build dot by dot, left → right
-    const built = (t - 0.15 - col.u * 1.5) * 34;
+    const built = builtRows(t, col.u);
     const fe = edgeFade(col.x, w, 0.06);
     const done = built >= col.rows;
 
@@ -125,7 +129,7 @@ const draw: DrawFn = (ctx, { w, h, t, c, mobile }) => {
   // Tallest column's top dot: slow orange pulse
   const tc = sc.cols[sc.tallest];
   const topY = sc.base - (tc.rows - 1) * sc.s;
-  const on = clamp((t - 0.15 - tc.u * 1.5) * 34 - (tc.rows - 1));
+  const on = clamp(builtRows(t, tc.u) - (tc.rows - 1));
   const pulse = 0.5 + 0.5 * Math.sin((t * Math.PI * 2) / 2.6);
   glow(ctx, tc.x, topY, 16 + 6 * pulse, c.orange, (0.26 + 0.14 * pulse) * on);
   dot(ctx, tc.x, topY, r * 1.5, c.orange, 0.95 * on);

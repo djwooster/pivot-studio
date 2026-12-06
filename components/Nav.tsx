@@ -89,10 +89,10 @@ export default function Nav({ lightText = false }: { lightText?: boolean }) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-300 ${
           scrolled || menuOpen
-            ? "backdrop-blur-md bg-white/95 border-b border-black/8"
-            : "bg-transparent"
+            ? "bg-white border-black/8"
+            : "bg-transparent border-transparent"
         }`}
       >
         <div className="max-w-[90rem] mx-auto px-6 h-16 flex items-center justify-between">
