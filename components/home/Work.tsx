@@ -14,6 +14,7 @@ type CaseStudy = {
   outcome: string;
   result: string | null; // null renders a placeholder until we have real numbers
   image: string | null;
+  icon?: string; // app icon shown centered in the frame when there's no screenshot yet
   href?: string;
 };
 
@@ -31,6 +32,7 @@ const work: CaseStudy[] = [
     outcome: "A focus timer, live in the App Store.",
     result: null,
     image: null,
+    icon: "/work/focusmode-icon.svg",
   },
   {
     name: "RE-IQ",
@@ -63,6 +65,18 @@ function Card({ item }: { item: CaseStudy }) {
             className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
             sizes="(max-width: 768px) 100vw, 33vw"
           />
+        ) : item.icon ? (
+          // iOS-style tile: ~22% corner radius matches the home screen icon shape
+          <div className="absolute inset-0 flex items-center justify-center">
+            <Image
+              src={item.icon}
+              alt={`${item.name} app icon`}
+              width={160}
+              height={160}
+              unoptimized
+              className="size-35 rounded-[22%] shadow-[0_18px_36px_-14px_rgba(0,0,0,0.45),0_4px_10px_-4px_rgba(0,0,0,0.2)] transition-transform duration-500 group-hover:scale-[1.04] md:size-40"
+            />
+          </div>
         ) : (
           <div className="absolute inset-0 flex items-center justify-center text-sm font-semibold text-brand/35">
             Screenshot coming soon

@@ -35,10 +35,10 @@ function SubstackIcon({ className = "" }: { className?: string }) {
 }
 
 // Add more profiles here (e.g. Instagram, YouTube) — each renders as an icon button
-// TODO: confirm the X and Substack URLs (guessed from the LinkedIn handle)
+// TODO: confirm the Substack URL (guessed from the LinkedIn handle)
 const socials = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/djwooster/", Icon: LinkedInIcon },
-  { label: "X (Twitter)", href: "https://x.com/djwooster", Icon: XIcon },
+  { label: "X (Twitter)", href: "https://x.com/dj__wooster", Icon: XIcon },
   { label: "Substack", href: "https://djwooster.substack.com", Icon: SubstackIcon },
 ];
 

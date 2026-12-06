@@ -62,8 +62,7 @@ function PhoneCorner() {
   return (
     <div className="absolute inset-0 overflow-hidden">
       {/* Titanium edge → black bezel → screen. Radii step down so the curves stay concentric. */}
-      {/* left-[72px] keeps the phone edge clear of the FIG label */}
-      <div className="absolute -right-16 -top-16 bottom-6 left-[72px] rounded-[56px] bg-gradient-to-br from-neutral-600 via-neutral-800 to-neutral-900 p-[3px] shadow-[0_28px_50px_-18px_rgba(0,0,0,0.4),0_8px_16px_-8px_rgba(0,0,0,0.25)]">
+      <div className="absolute -right-16 -top-16 bottom-6 left-10 rounded-[56px] bg-gradient-to-br from-neutral-600 via-neutral-800 to-neutral-900 p-[3px] shadow-[0_28px_50px_-18px_rgba(0,0,0,0.4),0_8px_16px_-8px_rgba(0,0,0,0.25)]">
         <div className="h-full rounded-[53px] bg-black p-1.5">
           <div className="relative h-full overflow-hidden rounded-[47px] bg-gradient-to-b from-stone-200 to-stone-300">
             {/* Dock tray behind the icon, running off the right edge like the reference */}
@@ -277,17 +276,16 @@ function AutopilotModule() {
 type Item = {
   title: string;
   body: string;
-  figLabel: string;
   illustration: ReactNode;
 };
 
 const items: Item[] = [
-  { title: "Websites with logins", body: "A site that sells, with booking and a members area built in.", figLabel: "Fig 01", illustration: <AccessToggle /> },
-  { title: "Mobile apps", body: "Your brand on your clients' home screens.", figLabel: "Fig 02", illustration: <PhoneCorner /> },
-  { title: "Online store & memberships", body: "One-time sales and monthly memberships, built right into your site.", figLabel: "Fig 03", illustration: <StoreNotifications /> },
-  { title: "Quizzes & lead capture", body: "A quiz that recommends the right plan and turns visitors into leads.", figLabel: "Fig 04", illustration: <QuizResult /> },
-  { title: "Custom software & marketplaces", body: "If you run it on spreadsheets, we can turn it into an app. From internal tools to full marketplaces.", figLabel: "Fig 05", illustration: <SheetToApp /> },
-  { title: "AI & automations", body: "Follow-ups, reminders, and admin on autopilot.", figLabel: "Fig 06", illustration: <AutopilotModule /> },
+  { title: "Websites with logins", body: "A site that sells, with booking and a members area built in.", illustration: <AccessToggle /> },
+  { title: "Mobile apps", body: "Your brand on your clients' home screens.", illustration: <PhoneCorner /> },
+  { title: "Online store & memberships", body: "One-time sales and monthly memberships, built right into your site.", illustration: <StoreNotifications /> },
+  { title: "Quizzes & lead capture", body: "A quiz that recommends the right plan and turns visitors into leads.", illustration: <QuizResult /> },
+  { title: "Custom software & marketplaces", body: "If you run it on spreadsheets, we can turn it into an app. From internal tools to full marketplaces.", illustration: <SheetToApp /> },
+  { title: "AI & automations", body: "Follow-ups, reminders, and admin on autopilot.", illustration: <AutopilotModule /> },
 ];
 
 /* ── Card ───────────────────────────────────────────────────────────────── */
@@ -299,11 +297,7 @@ function ModuleCard({ item, variants }: { item: Item; variants: Variants }) {
       className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white"
     >
       <div className="relative h-[220px] shrink-0 border-b border-dotted border-zinc-300 bg-zinc-100" aria-hidden="true">
-        {/* Label sits above the illustration (some figures bleed underneath it) */}
-        <span className="absolute left-4 top-3.5 z-10 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/60">
-          {item.figLabel}
-        </span>
-        <div className="flex h-full items-center justify-center px-6 pt-6">{item.illustration}</div>
+        <div className="flex h-full items-center justify-center px-6">{item.illustration}</div>
       </div>
 
       <div className="flex flex-col gap-1.5 p-6">
