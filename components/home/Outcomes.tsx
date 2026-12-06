@@ -205,15 +205,12 @@ export default function Outcomes() {
           initial={{ opacity: 0, y: offset }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: offset }}
           transition={{ duration: 0.5, ease: EASE }}
-          className="mb-16"
+          className="mb-12"
         >
           <Eyebrow className="mb-5">What your business becomes</Eyebrow>
-          <h2 className="section-headline text-ink mb-5" style={{ textWrap: "balance" }}>
-            Less busywork. More <span className="text-brand">business.</span>
+          <h2 className="section-headline text-ink" style={{ textWrap: "balance" }}>
+            Less busywork. More <span className="text-signal">business.</span>
           </h2>
-          <p className="max-w-2xl text-lg text-ink/55" style={{ textWrap: "pretty" }}>
-            We build the systems that handle the admin, so you can focus on clients and growth.
-          </p>
         </motion.div>
 
         <motion.div

@@ -115,7 +115,7 @@ function readColors(): Colors {
     if (!/^[0-9a-f]{6}$/i.test(hex)) return fallback;
     return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(",");
   };
-  return { navy: rgb("--color-brand", "0,60,99"), orange: rgb("--color-signal", "255,90,31") };
+  return { navy: rgb("--color-brand", "0,60,99"), orange: rgb("--color-signal", "224,83,32") };
 }
 
 /* ---------- canvas loop ---------- */

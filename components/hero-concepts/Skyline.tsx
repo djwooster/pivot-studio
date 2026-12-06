@@ -1,6 +1,6 @@
 "use client";
 
-import { ConceptFrame, type PillSpec } from "./Frame";
+import { ConceptFrame, type PillItem, type PillSpec } from "./Frame";
 import {
   DotBatch,
   anchorDot,
@@ -17,6 +17,17 @@ import {
 
 const PILL_DELAY = 2.4;
 const STAGGER = 0.15;
+
+// Low, middle, top (top is the orange one)
+const ITEMS: PillItem[] = [
+  { label: "DMs", to: "Bookings" },
+  { label: "Spreadsheets", to: "App" },
+  { label: "Busy", to: "Booked out", accent: true },
+];
+
+// Rough rendered pill size (text-sm, px-3.5, dot + arrow), used to keep pills clear of the columns
+const PILL_H = 32;
+const pillWidth = (it: PillItem) => 52 + 7.4 * (it.label.length + (it.to?.length ?? 0));
 
 type Col = { x: number; rows: number; u: number };
 type Scene = { s: number; base: number; maxRows: number; cols: Col[]; tallest: number; pills: PillSpec[] };
@@ -55,10 +66,19 @@ const scene = memoScene((w, h): Scene => {
   const tallest = Math.round((lo + hi) / 2);
 
   const top = (i: number) => ({ ax: cols[i].x, ay: base - (cols[i].rows - 1) * s });
-  const a = top(nearest(0.24));
-  const b = top(nearest(0.52));
-  const c = top(tallest);
-  const left = (x: number) => Math.max(100, x);
+  const colTop = (c: Col) => base - (c.rows - 1) * s;
+
+  // Pill sits up and to the left of its anchor, raised if any column under it would touch it
+  const place = (it: PillItem, anchor: number, dx: number, dy: number): PillSpec => {
+    const { ax, ay } = top(anchor);
+    const half = pillWidth(it) / 2;
+    const x = Math.max(half + 24, ax - dx);
+    let y = ay - dy;
+    for (const c of cols) {
+      if (c.rows > 0 && c !== cols[anchor] && Math.abs(c.x - x) < half + 8) y = Math.min(y, colTop(c) - PILL_H / 2 - 14);
+    }
+    return { ...it, x, y: Math.max(PILL_H / 2 + 8, y), ax, ay, path: "hv" };
+  };
 
   return {
     s,
@@ -67,9 +87,9 @@ const scene = memoScene((w, h): Scene => {
     cols,
     tallest,
     pills: [
-      { label: "Less admin", x: left(a.ax - 150), y: a.ay - 56, ...a, path: "hv" },
-      { label: "More customers", x: left(b.ax - 150), y: b.ay - 56, ...b, path: "hv" },
-      { label: "Growth without hiring", accent: true, x: left(c.ax - 170), y: Math.max(26, c.ay - 44), ...c, path: "hv" },
+      place(ITEMS[0], nearest(0.24), 150, 56),
+      place(ITEMS[1], nearest(0.52), 160, 56),
+      place(ITEMS[2], tallest, 170, 44),
     ],
   };
 });
@@ -120,5 +140,15 @@ const draw: DrawFn = (ctx, { w, h, t, c, mobile }) => {
 export default function Skyline() {
   const { wrapRef, canvasRef, size } = useDotCanvas(draw, 6);
   const pills = size.w ? scene(size.w, size.h).pills : [];
-  return <ConceptFrame wrapRef={wrapRef} canvasRef={canvasRef} size={size} pills={pills} delay={PILL_DELAY} stagger={STAGGER} />;
+  return (
+    <ConceptFrame
+      wrapRef={wrapRef}
+      canvasRef={canvasRef}
+      size={size}
+      pills={pills}
+      items={ITEMS}
+      delay={PILL_DELAY}
+      stagger={STAGGER}
+    />
+  );
 }

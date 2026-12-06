@@ -331,17 +331,12 @@ export default function WhatWeBuild() {
           initial={{ opacity: 0, y: offset }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: offset }}
           transition={{ duration: 0.5, ease: EASE }}
-          className="mb-16 flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12"
+          className="mb-12"
         >
-          <div>
-            <Eyebrow className="mb-5">What we build</Eyebrow>
-            <h2 className="section-headline text-ink max-w-2xl" style={{ textWrap: "balance" }}>
-              Built for the way your business actually works.
-            </h2>
-          </div>
-          <p className="max-w-md text-base text-ink/55 md:pb-2" style={{ textWrap: "pretty" }}>
-            Custom software for the parts of your business off-the-shelf tools can&apos;t handle.
-          </p>
+          <Eyebrow className="mb-5">What we build</Eyebrow>
+          <h2 className="section-headline text-ink max-w-2xl" style={{ textWrap: "balance" }}>
+            Custom software, built <span className="text-signal">just for you.</span>
+          </h2>
         </motion.div>
 
         <motion.div

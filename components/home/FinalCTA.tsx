@@ -13,7 +13,7 @@ export default function FinalCTA() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section className="bg-brand py-32 px-6" id="contact">
+    <section className="bg-brand py-28 px-6" id="contact">
       <div className="max-w-[90rem] mx-auto" ref={ref}>
         <motion.div
           initial={{ opacity: 0, y: 32 }}
@@ -31,7 +31,7 @@ export default function FinalCTA() {
           </h2>
 
           <p className="text-lg text-white/60 max-w-lg leading-relaxed md:text-center">
-            Send a text about your business and what you want to build. You&apos;ll hear back from DJ directly.
+            You&apos;ll hear back from DJ directly.
           </p>
 
           <ArrowButton href={SMS_HREF} variant="light" className="w-full md:w-auto h-14 px-10 text-base">

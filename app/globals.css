@@ -12,7 +12,17 @@
   --color-brand-tint: #eef4f7;
   --color-ink: #0a0a0a;
   /* Signal orange — LEDs and indicator details only, never large areas */
-  --color-signal: #ff5a1f;
+  --color-signal: #e05320; /* Pow Orange — trying it out; was #ff5a1f */
+
+  /* Pivit (client) palette, copied from the Pivit app's dark theme — only for the Pivit work card visual */
+  --color-pivit-bg: #2b3530;
+  --color-pivit-card: #323d37;
+  --color-pivit-border: #404944;
+  --color-pivit-text: #f0ebe5;
+  --color-pivit-muted: #b2b9b4;
+  --color-pivit-success: #2fcb90;
+  --color-pivit-data: #05b67a;
+  --color-pivit-baseline: #5c6560;
 }
 
 @theme inline {
@@ -135,7 +145,7 @@
   }
 
   .section-headline {
-    font-size: clamp(24px, 3.5vw, 52px);
+    font-size: clamp(28px, 3.5vw, 36px);
     letter-spacing: -0.02em;
     line-height: 1.1;
     font-weight: 700;

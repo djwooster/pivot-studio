@@ -7,6 +7,8 @@ import { SMS_HREF } from "@/lib/contact";
 import { CONCEPTS } from "@/components/hero-concepts";
 
 const EASE: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
+// The "4" concept switcher only runs in dev, and only when more than one concept is enabled
+const SWITCHER = process.env.NODE_ENV === "development" && CONCEPTS.length > 1;
 
 function fadeUp(delay: number) {
   return {
@@ -16,11 +18,12 @@ function fadeUp(delay: number) {
   };
 }
 
-/** Dot-matrix visual. The "4" key cycles concepts until one is picked. */
+/** Dot-matrix visual. Skyline (concept 1) is the default everywhere. */
 function HeroVisual() {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
+    if (!SWITCHER) return;
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
       if (e.key !== "4" || el?.closest("input, textarea, [contenteditable='true']")) return;
@@ -35,9 +38,11 @@ function HeroVisual() {
   return (
     <>
       <Component key={name} />
-      <div className="fixed bottom-4 right-4 z-50 rounded-lg border border-brand/15 bg-white px-2.5 py-1.5 font-mono text-xs text-ink/70">
-        Concept {index + 1}/{CONCEPTS.length} · {name}
-      </div>
+      {SWITCHER && (
+        <div className="fixed bottom-4 right-4 z-50 rounded-lg border border-brand/15 bg-white px-2.5 py-1.5 font-mono text-xs text-ink/70">
+          Concept {index + 1}/{CONCEPTS.length} · {name}
+        </div>
+      )}
     </>
   );
 }
@@ -45,25 +50,24 @@ function HeroVisual() {
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-white" id="home">
-      <div className="mx-auto flex max-w-[90rem] flex-col items-center px-6 pt-[112px] text-center md:pt-[120px]">
+      <div className="mx-auto flex max-w-[90rem] flex-col items-center px-6 pt-[152px] text-center md:pt-[160px]">
         <motion.h1
           {...fadeUp(0.1)}
-          className="max-w-[1000px] font-semibold leading-[1.05] tracking-[-0.03em] text-ink"
-          style={{ fontSize: "clamp(2.25rem, 4.4vw, 3.5rem)", textWrap: "balance" }}
+          className="w-full font-semibold leading-[1.05] tracking-[-0.035em] text-ink"
+          style={{ fontSize: "clamp(2.25rem, 3.8vw, 3rem)", textWrap: "balance" }}
         >
-          <span className="md:whitespace-nowrap">We build apps and websites custom-tailored</span>{" "}
-          <br className="hidden md:block" />
-          to your business.
+          <span className="block">We build apps and websites</span>
+          <span className="block text-signal md:whitespace-nowrap">custom-tailored to your business.</span>
         </motion.h1>
         <motion.p
           {...fadeUp(0.25)}
-          className="mt-5 max-w-xl text-lg text-ink/55 md:text-xl"
+          className="mt-5 max-w-xl text-lg text-ink/55 md:max-w-none md:whitespace-nowrap md:text-xl"
           style={{ textWrap: "balance" }}
         >
-          We build the systems that run the busywork for you.
+          Modern tools that save you time and grow your business.
         </motion.p>
         <motion.div {...fadeUp(0.4)} className="mt-8 w-full max-w-[320px] sm:w-auto sm:max-w-none">
-          <ArrowButton href={SMS_HREF} variant="brand" className="w-full sm:w-auto h-14 px-8 text-base">
+          <ArrowButton href={SMS_HREF} variant="brand" className="w-full sm:w-auto h-11 px-6 text-[15px]" arrowLeft="24px">
             Send us a text
           </ArrowButton>
         </motion.div>

@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useInView, type Variants } from "framer-motion";
 import Eyebrow from "@/components/Eyebrow";
+import PivitCravings from "@/components/home/PivitCravings";
 
 const EASE: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
@@ -15,6 +16,7 @@ type CaseStudy = {
   result: string | null; // null renders a placeholder until we have real numbers
   image: string | null;
   icon?: string; // app icon shown centered in the frame when there's no screenshot yet
+  visual?: ReactNode; // coded illustration in place of a screenshot
   href?: string;
 };
 
@@ -24,7 +26,8 @@ const work: CaseStudy[] = [
     tag: "Mobile app · Supplement subscription",
     outcome: "A 90-day companion app that keeps subscribers on track.",
     result: null,
-    image: "/work/pivit.png",
+    image: null,
+    visual: <PivitCravings />,
   },
   {
     name: "FocusMode",
@@ -57,7 +60,9 @@ function Card({ item }: { item: CaseStudy }) {
   const body = (
     <>
       <div className="relative w-full aspect-[4/3] overflow-hidden rounded-xl bg-brand-tint">
-        {item.image ? (
+        {item.visual ? (
+          item.visual
+        ) : item.image ? (
           <Image
             src={item.image}
             alt={`${item.name} screenshot`}
@@ -123,12 +128,12 @@ export default function Work() {
           initial={{ opacity: 0, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
           transition={{ duration: 0.5, ease: EASE }}
-          className="mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6"
+          className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6"
         >
           <div>
             <Eyebrow className="mb-5">Our Work</Eyebrow>
             <h2 className="section-headline text-ink max-w-3xl">
-              Live products, used by real customers.
+              Some of the custom apps we&apos;ve built
             </h2>
           </div>
           {/* TODO: update href when /web-design is renamed (case studies / examples) */}

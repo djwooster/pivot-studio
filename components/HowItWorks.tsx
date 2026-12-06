@@ -50,7 +50,7 @@ export default function HowItWorks() {
           initial={{ opacity: 0, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
           transition={{ duration: 0.5, ease: EASE }}
-          className="mb-16"
+          className="mb-12"
         >
           <Eyebrow tone="dark" className="mb-5">How We Work</Eyebrow>
           <h2 className="section-headline text-white max-w-2xl">
