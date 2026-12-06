@@ -7,7 +7,6 @@ import { SMS_HREF } from "@/lib/contact";
 import { CONCEPTS } from "@/components/hero-concepts";
 
 const EASE: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
-const DEV = process.env.NODE_ENV === "development";
 
 function fadeUp(delay: number) {
   return {
@@ -17,12 +16,11 @@ function fadeUp(delay: number) {
   };
 }
 
-/** Dot-matrix visual. In dev, the "4" key cycles concepts; production shows concept 1 until one is picked. */
+/** Dot-matrix visual. The "4" key cycles concepts until one is picked. */
 function HeroVisual() {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    if (!DEV) return;
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
       if (e.key !== "4" || el?.closest("input, textarea, [contenteditable='true']")) return;
@@ -37,11 +35,9 @@ function HeroVisual() {
   return (
     <>
       <Component key={name} />
-      {DEV && (
-        <div className="fixed bottom-4 right-4 z-50 rounded-lg border border-brand/15 bg-white px-2.5 py-1.5 font-mono text-xs text-ink/70">
-          Concept {index + 1}/{CONCEPTS.length} · {name}
-        </div>
-      )}
+      <div className="fixed bottom-4 right-4 z-50 rounded-lg border border-brand/15 bg-white px-2.5 py-1.5 font-mono text-xs text-ink/70">
+        Concept {index + 1}/{CONCEPTS.length} · {name}
+      </div>
     </>
   );
 }
@@ -52,10 +48,11 @@ export default function Hero() {
       <div className="mx-auto flex max-w-[90rem] flex-col items-center px-6 pt-[112px] text-center md:pt-[120px]">
         <motion.h1
           {...fadeUp(0.1)}
-          className="max-w-[900px] font-semibold leading-[1.05] tracking-[-0.03em] text-ink"
-          style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)", textWrap: "balance" }}
+          className="max-w-[1000px] font-semibold leading-[1.05] tracking-[-0.03em] text-ink"
+          style={{ fontSize: "clamp(2.25rem, 4.4vw, 3.5rem)", textWrap: "balance" }}
         >
-          We build Apps and websites custom-tailored <br className="hidden md:block" />
+          <span className="md:whitespace-nowrap">We build apps and websites custom-tailored</span>{" "}
+          <br className="hidden md:block" />
           to your business.
         </motion.h1>
         <motion.p
