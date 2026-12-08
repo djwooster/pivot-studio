@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion, useInView, type Variants } from "framer-motion";
 import Eyebrow from "@/components/Eyebrow";
 import PivitCravings from "@/components/home/PivitCravings";
+import ReiqOverview from "@/components/home/ReiqOverview";
 
 const EASE: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
@@ -43,6 +44,7 @@ const work: CaseStudy[] = [
     outcome: "Every property and lease in one place.",
     result: null,
     image: null,
+    visual: <ReiqOverview />,
   },
 ];
 

@@ -23,6 +23,17 @@
   --color-pivit-success: #2fcb90;
   --color-pivit-data: #05b67a;
   --color-pivit-baseline: #5c6560;
+
+  /* RE-IQ (client) palette, copied from the RE-IQ app's light theme — only for the RE-IQ work card visual */
+  --color-reiq-frame: #f4f4f5;
+  --color-reiq-card: #ffffff;
+  --color-reiq-tile: #fafafa;
+  --color-reiq-border: #e5e5e5;
+  --color-reiq-text: #0a0a0a;
+  --color-reiq-muted: rgb(10 10 10 / 0.6);
+  --color-reiq-brand: #1273b1;
+  --color-reiq-favorable: #15803d;
+  --color-reiq-unfavorable: #b91c1c;
 }
 
 @theme inline {

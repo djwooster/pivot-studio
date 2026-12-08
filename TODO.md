@@ -12,7 +12,7 @@ Homepage redesign (`components/home/`). Updated 2026-12-06.
 6. **Substack URL** in `components/home/About.tsx` is a guess (`djwooster.substack.com`, has a TODO). X is confirmed: x.com/dj__wooster.
 7. **Restyle What You Get** (`Outcomes.tsx`) to match the What We Build hardware style.
 8. **The Numbers** — real, sourced stats only (currently placeholders).
-9. **Our Work** — RE-IQ needs a screenshot or icon; rename `/web-design` and update the "See all our work" link (TODO in `Work.tsx`). Results are still "coming soon" on all three cards.
+9. **Our Work** — RE-IQ card now uses a coded Overview crop (`ReiqOverview.tsx`, illustrative figures); rename `/web-design` and update the "See all our work" link (TODO in `Work.tsx`). Results are still "coming soon" on all three cards.
 10. **Other pages** — old eyebrow style still on `/web-design`, `/web-apps`, shop, CTA components. Note: `.section-headline` changes (36px desktop / ~22px mobile) apply site-wide.
 11. **Scroll flicker** — nav backdrop blur removed (6a6fadf). If it still flickers, pause the Trusted By marquee when offscreen next.
 12. **Cleanup**
